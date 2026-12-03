@@ -1,259 +1,327 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1180" height="610" viewBox="0 0 1180 610">
   <defs>
-    <!-- Dark Tech Gradients -->
     <linearGradient id="bg-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#050806" />
-      <stop offset="100%" stop-color="#000000" />
+      <stop offset="0%" stop-color="#050806"/><stop offset="100%" stop-color="#000000"/>
     </linearGradient>
     <linearGradient id="terminal-border" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#10B981" stop-opacity="0.4" />
-      <stop offset="100%" stop-color="#10B981" stop-opacity="0.05" />
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.45"/><stop offset="100%" stop-color="#10B981" stop-opacity="0.05"/>
     </linearGradient>
-    <linearGradient id="neon-green" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#10B981" />
-      <stop offset="100%" stop-color="#059669" />
+    <linearGradient id="bar-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#34D399"/>
     </linearGradient>
+    <linearGradient id="scan-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0"/><stop offset="100%" stop-color="#10B981" stop-opacity="0.07"/>
+    </linearGradient>
+    <linearGradient id="log-fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="white" stop-opacity="0"/>
+      <stop offset="22%" stop-color="white" stop-opacity="1"/>
+      <stop offset="78%" stop-color="white" stop-opacity="1"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="log-mask" maskUnits="userSpaceOnUse" x="-5" y="0" width="360" height="90">
+      <rect x="-5" y="0" width="360" height="90" fill="url(#log-fade)"/>
+    </mask>
+    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#ffffff" opacity="0.025"/>
+    </pattern>
 
-    <!-- Glowing Effect -->
-    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow-soft" x="-30%" y="-60%" width="160%" height="220%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="ambient" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="60"/>
     </filter>
 
-    <!-- Typing Mask -->
-    <mask id="typing-mask">
-      <rect x="0" y="0" width="0" height="100" fill="white">
-        <animate attributeName="width" from="0" to="600" dur="1.5s" fill="freeze" />
+    <!-- Name typing mask (char by char) -->
+    <mask id="typing-mask" maskUnits="userSpaceOnUse" x="-20" y="20" width="520" height="80">
+      <rect x="-20" y="20" width="20" height="80" fill="white">
+        <animate attributeName="width" values="20.0;40.4;60.8;81.2;101.6;122.0;142.4;162.8;183.2;203.6;224.0;244.4;264.8;285.2;305.6;326.0;346.4;366.8;387.2;407.6;428.0;448.4;468.8" keyTimes="0.0000;0.0455;0.0909;0.1364;0.1818;0.2273;0.2727;0.3182;0.3636;0.4091;0.4545;0.5000;0.5455;0.5909;0.6364;0.6818;0.7273;0.7727;0.8182;0.8636;0.9091;0.9545;1.0000" begin="0.3s" dur="1.2s" calcMode="discrete" fill="freeze"/>
       </rect>
     </mask>
-
-    <!-- Radar sweep gradient (fait un vrai "cone" de scan au lieu d'une simple ligne) -->
-    <radialGradient id="sweep-grad" cx="0%" cy="50%" r="100%">
-      <stop offset="0%" stop-color="#10B981" stop-opacity="0.55" />
-      <stop offset="100%" stop-color="#10B981" stop-opacity="0" />
-    </radialGradient>
+    <clipPath id="term-clip"><rect width="1120" height="550" rx="12"/></clipPath>
+    <clipPath id="log-clip"><rect x="-5" y="0" width="360" height="90"/></clipPath>
   </defs>
 
   <!-- Background -->
-  <rect width="1180" height="610" fill="url(#bg-grad)" rx="16" />
+  <rect width="1180" height="610" fill="url(#bg-grad)" rx="16"/>
+  <circle cx="590" cy="305" r="260" fill="#10B981" opacity="0.06" filter="url(#ambient)">
+    <animate attributeName="opacity" values="0.04;0.08;0.04" dur="6s" repeatCount="indefinite"/>
+  </circle>
 
-  <!-- Subtle Ambient Glow -->
-  <circle cx="590" cy="305" r="300" fill="#10B981" opacity="0.03" filter="url(#glow)" />
-
-  <!-- MAIN UNIFIED TERMINAL -->
+  <!-- MAIN TERMINAL -->
   <g transform="translate(30, 30)">
-    <!-- Terminal Box -->
-    <rect width="1120" height="550" fill="#070A08" rx="12" stroke="url(#terminal-border)" stroke-width="1.5" />
+    <rect width="1120" height="550" fill="#070A08" rx="12"/>
 
-    <!-- Header Bar -->
-    <rect x="0" y="0" width="1120" height="45" fill="#10B981" opacity="0.05" rx="12" />
-    <line x1="0" y1="45" x2="1120" y2="45" stroke="#10B981" stroke-opacity="0.2" stroke-width="1"/>
+    <g clip-path="url(#term-clip)">
+      <!-- Header bar (only top corners rounded thanks to clip) -->
+      <rect x="0" y="0" width="1120" height="45" fill="#10B981" opacity="0.05"/>
+      <line x1="0" y1="45" x2="1120" y2="45" stroke="#10B981" stroke-opacity="0.2"/>
 
-    <!-- Terminal Title & Controls -->
-    <circle cx="25" cy="22" r="5" fill="#EF4444" opacity="0.7" />
-    <circle cx="41" cy="22" r="5" fill="#F59E0B" opacity="0.7" />
-    <circle cx="57" cy="22" r="5" fill="#10B981" opacity="0.7" />
-    <text x="90" y="27" font-family="monospace" font-size="13" fill="#10B981" font-weight="bold" opacity="0.8">yassine@yiza-mainframe:~</text>
+      <!-- CRT scanlines + moving scan beam -->
+      <rect width="1120" height="550" fill="url(#scanlines)"/>
+      <rect x="0" y="-80" width="1120" height="80" fill="url(#scan-grad)">
+        <animate attributeName="y" values="-80;550" dur="7s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+    <rect width="1120" height="550" fill="none" rx="12" stroke="url(#terminal-border)" stroke-width="1.5"/>
 
-    <!-- VERTICAL DIVIDER LINE -->
-    <line x1="420" y1="45" x2="420" y2="500" stroke="#10B981" stroke-opacity="0.2" stroke-width="1" />
+    <circle cx="25" cy="22" r="5" fill="#EF4444" opacity="0.75"/>
+    <circle cx="41" cy="22" r="5" fill="#F59E0B" opacity="0.75"/>
+    <circle cx="57" cy="22" r="5" fill="#10B981" opacity="0.75"/>
+    <text x="90" y="27" font-family="monospace" font-size="13" fill="#10B981" font-weight="bold" opacity="0.85">yassine@yiza-mainframe:~</text>
+    <text x="1095" y="27" font-family="monospace" font-size="11" fill="#10B981" opacity="0.45" text-anchor="end">ssh · 1180×610 · utf-8</text>
 
-    <!-- LEFT SIDE: Cyber Radar & Live Network Auditing -->
+    <line x1="420" y1="45" x2="420" y2="500" stroke="#10B981" stroke-opacity="0.2"/>
+
+    <!-- LEFT: Radar + live network audit -->
     <g transform="translate(40, 70)">
-
-      <!-- RADAR SCANNER (animation enrichie) -->
       <g transform="translate(170, 110)">
-
-        <!-- Anneau externe qui pulse doucement -->
-        <circle r="90" fill="none" stroke="#10B981" stroke-width="1" stroke-opacity="0.15">
-          <animate attributeName="r" values="90;96;90" dur="4s" repeatCount="indefinite" />
-          <animate attributeName="stroke-opacity" values="0.15;0.05;0.15" dur="4s" repeatCount="indefinite" />
+        <circle r="90" fill="none" stroke="#10B981" stroke-opacity="0.15">
+          <animate attributeName="r" values="90;96;90" dur="4s" repeatCount="indefinite"/>
+          <animate attributeName="stroke-opacity" values="0.15;0.05;0.15" dur="4s" repeatCount="indefinite"/>
         </circle>
-        <circle r="65" fill="none" stroke="#10B981" stroke-width="1" stroke-opacity="0.25" stroke-dasharray="4 4">
-          <!-- L'anneau pointillé tourne lentement en sens inverse du sweep -->
-          <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="18s" repeatCount="indefinite" />
+        <circle r="65" fill="none" stroke="#10B981" stroke-opacity="0.25" stroke-dasharray="4 4">
+          <animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="18s" repeatCount="indefinite"/>
         </circle>
-        <circle r="40" fill="none" stroke="#10B981" stroke-width="1" stroke-opacity="0.3" />
-        <circle r="15" fill="none" stroke="#10B981" stroke-width="1" stroke-opacity="0.5" />
-        <circle r="3" fill="#10B981" filter="url(#glow)" />
-
-        <!-- Radar Crosshairs -->
-        <line x1="-100" y1="0" x2="100" y2="0" stroke="#10B981" stroke-opacity="0.2" stroke-width="1" />
-        <line x1="0" y1="-100" x2="0" y2="100" stroke="#10B981" stroke-opacity="0.2" stroke-width="1" />
-
-        <!-- Cone de balayage (zone éclairée derrière la ligne) + ligne de scan -->
-        <g>
-          <path d="M 0 0 L 90 -22 A 92 92 0 0 1 90 22 Z" fill="url(#sweep-grad)">
-            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="4s" repeatCount="indefinite" />
-          </path>
-          <line x1="0" y1="0" x2="90" y2="0" stroke="#10B981" stroke-width="2" filter="url(#glow)">
-            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="4s" repeatCount="indefinite" />
-          </line>
+        <circle r="40" fill="none" stroke="#10B981" stroke-opacity="0.3"/>
+        <circle r="15" fill="none" stroke="#10B981" stroke-opacity="0.5"/>
+        <line x1="-100" y1="0" x2="100" y2="0" stroke="#10B981" stroke-opacity="0.2"/>
+        <line x1="0" y1="-100" x2="0" y2="100" stroke="#10B981" stroke-opacity="0.2"/>
+        <!-- tick marks -->
+        <g stroke="#10B981" stroke-opacity="0.35">
+          <line x1="86.0" y1="0.0" x2="92.0" y2="0.0"/>
+          <line x1="74.5" y1="43.0" x2="79.7" y2="46.0"/>
+          <line x1="43.0" y1="74.5" x2="46.0" y2="79.7"/>
+          <line x1="0.0" y1="86.0" x2="0.0" y2="92.0"/>
+          <line x1="-43.0" y1="74.5" x2="-46.0" y2="79.7"/>
+          <line x1="-74.5" y1="43.0" x2="-79.7" y2="46.0"/>
+          <line x1="-86.0" y1="0.0" x2="-92.0" y2="0.0"/>
+          <line x1="-74.5" y1="-43.0" x2="-79.7" y2="-46.0"/>
+          <line x1="-43.0" y1="-74.5" x2="-46.0" y2="-79.7"/>
+          <line x1="-0.0" y1="-86.0" x2="-0.0" y2="-92.0"/>
+          <line x1="43.0" y1="-74.5" x2="46.0" y2="-79.7"/>
+          <line x1="74.5" y1="-43.0" x2="79.7" y2="-46.0"/>
         </g>
 
-        <!-- Cibles détectées : ping + fade, comme un vrai écho radar -->
+        <!-- Sweep: trail + beam in ONE rotating group (always in sync) -->
         <g>
-          <circle cx="45" cy="-35" r="3" fill="#10B981" filter="url(#glow)">
-            <animate attributeName="opacity" values="0;1;0.2;0" dur="3s" repeatCount="indefinite" />
-          </circle>
-          <circle cx="45" cy="-35" r="3" fill="none" stroke="#10B981" stroke-width="1">
-            <animate attributeName="r" values="3;18;3" dur="3s" repeatCount="indefinite" />
-            <animate attributeName="opacity" values="0.6;0;0" dur="3s" repeatCount="indefinite" />
-          </circle>
+          <path d="M0 0 L91.50 -9.62 A92 92 0 0 1 92.00 0.00 Z" fill="#10B981" opacity="0.320"/>
+          <path d="M0 0 L89.99 -19.13 A92 92 0 0 1 91.50 -9.62 Z" fill="#10B981" opacity="0.258"/>
+          <path d="M0 0 L87.50 -28.43 A92 92 0 0 1 89.99 -19.13 Z" fill="#10B981" opacity="0.202"/>
+          <path d="M0 0 L84.05 -37.42 A92 92 0 0 1 87.50 -28.43 Z" fill="#10B981" opacity="0.151"/>
+          <path d="M0 0 L79.67 -46.00 A92 92 0 0 1 84.05 -37.42 Z" fill="#10B981" opacity="0.106"/>
+          <path d="M0 0 L74.43 -54.08 A92 92 0 0 1 79.67 -46.00 Z" fill="#10B981" opacity="0.067"/>
+          <path d="M0 0 L68.37 -61.56 A92 92 0 0 1 74.43 -54.08 Z" fill="#10B981" opacity="0.035"/>
+          <path d="M0 0 L61.56 -68.37 A92 92 0 0 1 68.37 -61.56 Z" fill="#10B981" opacity="0.011"/>
+          <line x1="0" y1="0" x2="92" y2="0" stroke="#34D399" stroke-width="2" filter="url(#glow-soft)"/>
+          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="4s" repeatCount="indefinite"/>
         </g>
-        <g>
-          <circle cx="-50" cy="40" r="3" fill="#EF4444" filter="url(#glow)">
-            <animate attributeName="opacity" values="0;0.8;0.3;0" dur="4.2s" repeatCount="indefinite" />
-          </circle>
-          <circle cx="-50" cy="40" r="3" fill="none" stroke="#EF4444" stroke-width="1">
-            <animate attributeName="r" values="3;16;3" dur="4.2s" repeatCount="indefinite" />
-            <animate attributeName="opacity" values="0.5;0;0" dur="4.2s" repeatCount="indefinite" />
-          </circle>
-        </g>
-        <!-- Nouvelle cible détectée ponctuellement en bas à droite -->
-        <circle cx="30" cy="55" r="2.5" fill="#10B981" filter="url(#glow)">
-          <animate attributeName="opacity" values="0;0;1;0.2;0" keyTimes="0;0.5;0.65;0.85;1" dur="5s" repeatCount="indefinite" />
+        <circle r="3" fill="#10B981" filter="url(#glow)"/>
+
+        <!-- Echoes light up exactly when the beam passes over them -->
+        <circle cx="45" cy="-35" r="3" fill="#10B981" filter="url(#glow-soft)" opacity="0">
+          <animate attributeName="opacity" values="0.79;0;0;1;0.79" keyTimes="0;0.395;0.894;0.895;1" dur="4s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="45" cy="-35" r="3" fill="none" stroke="#10B981" stroke-width="1" opacity="0">
+          <animate attributeName="r" values="3;3;18;18" keyTimes="0;0.895;0.999;1" dur="4s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;0;0.8;0;0" keyTimes="0;0.894;0.895;0.999;1" dur="4s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="-50" cy="40" r="3" fill="#EF4444" filter="url(#glow-soft)" opacity="0">
+          <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.392;0.393;0.893;1" dur="4s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="-50" cy="40" r="3" fill="none" stroke="#EF4444" stroke-width="1" opacity="0">
+          <animate attributeName="r" values="3;3;18;18" keyTimes="0;0.393;0.593;1" dur="4s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0;0;0.8;0;0" keyTimes="0;0.392;0.393;0.593;1" dur="4s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="30" cy="55" r="3" fill="#10B981" filter="url(#glow-soft)" opacity="0">
+          <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.170;0.171;0.671;1" dur="4s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="-30" cy="-60" r="3" fill="#10B981" filter="url(#glow-soft)" opacity="0">
+          <animate attributeName="opacity" values="0.35;0;0;1;0.35" keyTimes="0;0.176;0.675;0.676;1" dur="4s" repeatCount="indefinite"/>
         </circle>
       </g>
 
-      <!-- LIVE NETWORK LOGS (Scrolling hex/IP simulation) -->
-      <g font-family="monospace" font-size="11" fill="#10B981" transform="translate(15, 235)">
-        <g opacity="0.8">
-          <text x="0" y="20">TCP 192.168.1.54:80  -> [OPEN]</text>
-          <text x="0" y="38">TCP 192.168.1.109:22 -> <tspan fill="#EF4444" font-weight="bold">[BRUTEFORCE_RUNNING]</tspan></text>
-          <text x="0" y="56">UDP 192.168.1.254:53 -> [FILTERED]</text>
-          <text x="0" y="74">HEX SC: <tspan fill="#E0E0E0">0xEF 0x44 0x10 0xB9 0x9E 0x0B</tspan></text>
-          <animate attributeName="transform" type="translate" values="0,0; 0,-18; 0,0" dur="8s" repeatCount="indefinite" />
+      <!-- LIVE LOGS: real continuous scroll -->
+      <g font-family="monospace" font-size="11" fill="#10B981" transform="translate(15, 232)">
+        <text x="0" y="-6" font-size="10" opacity="0.5">── live_audit.log ──────────────────</text>
+        <g clip-path="url(#log-clip)" mask="url(#log-mask)">
+          <g opacity="0.85">
+          <text x="0" y="18">TCP 192.168.1.54:80&#160;&#160;&#160;-&gt; [OPEN]</text>
+          <text x="0" y="36">TCP 192.168.1.109:22&#160;&#160;-&gt; <tspan fill="#EF4444" font-weight="bold">[BRUTEFORCE_DETECTED]</tspan></text>
+          <text x="0" y="54">IDS rule 2001219&#160;&#160;&#160;&#160;&#160;&#160;-&gt; <tspan fill="#34D399" font-weight="bold">[IP_BANNED]</tspan></text>
+          <text x="0" y="72">UDP 192.168.1.254:53&#160;&#160;-&gt; [FILTERED]</text>
+          <text x="0" y="90">HEX SC: <tspan fill="#E0E0E0">0xEF 0x44 0x10 0xB9 0x9E 0x0B</tspan></text>
+          <text x="0" y="108">TLS 1.3 handshake&#160;&#160;&#160;&#160;&#160;-&gt; [VERIFIED]</text>
+          <text x="0" y="126">TCP 192.168.1.12:443&#160;&#160;-&gt; [OPEN]</text>
+          <text x="0" y="144">ARP spoof check&#160;&#160;&#160;&#160;&#160;&#160;&#160;-&gt; <tspan fill="#F59E0B">[WATCHING]</tspan></text>
+          <text x="0" y="162">TCP 192.168.1.54:80&#160;&#160;&#160;-&gt; [OPEN]</text>
+          <text x="0" y="180">TCP 192.168.1.109:22&#160;&#160;-&gt; <tspan fill="#EF4444" font-weight="bold">[BRUTEFORCE_DETECTED]</tspan></text>
+          <text x="0" y="198">IDS rule 2001219&#160;&#160;&#160;&#160;&#160;&#160;-&gt; <tspan fill="#34D399" font-weight="bold">[IP_BANNED]</tspan></text>
+          <text x="0" y="216">UDP 192.168.1.254:53&#160;&#160;-&gt; [FILTERED]</text>
+          <text x="0" y="234">HEX SC: <tspan fill="#E0E0E0">0xEF 0x44 0x10 0xB9 0x9E 0x0B</tspan></text>
+          <text x="0" y="252">TLS 1.3 handshake&#160;&#160;&#160;&#160;&#160;-&gt; [VERIFIED]</text>
+          <text x="0" y="270">TCP 192.168.1.12:443&#160;&#160;-&gt; [OPEN]</text>
+          <text x="0" y="288">ARP spoof check&#160;&#160;&#160;&#160;&#160;&#160;&#160;-&gt; <tspan fill="#F59E0B">[WATCHING]</tspan></text>
+            <animateTransform attributeName="transform" type="translate" from="0 0" to="0 -144" dur="11.2s" repeatCount="indefinite"/>
+          </g>
         </g>
       </g>
 
-      <!-- PENETRATION PROGRESS BAR -->
+      <!-- FIREWALL INTEGRITY SCAN -->
       <g transform="translate(15, 345)">
-        <text x="0" y="15" font-family="monospace" font-size="11" fill="#10B981" font-weight="bold">BYPASSING_FIREWALL_LOAD:</text>
-        <rect x="0" y="25" width="310" height="8" rx="4" fill="#10B981" opacity="0.1" />
-        <rect x="0" y="25" height="8" rx="4" fill="#10B981" filter="url(#glow)">
-          <animate attributeName="width" values="0;70;140;290;310;310;0" keyTimes="0;0.2;0.4;0.8;0.9;0.95;1" dur="7s" repeatCount="indefinite" />
+        <text x="0" y="15" font-family="monospace" font-size="11" fill="#10B981" font-weight="bold">FIREWALL_INTEGRITY_SCAN:</text>
+        <rect x="0" y="25" width="290" height="8" rx="4" fill="#10B981" opacity="0.1"/>
+        <rect x="0" y="25" width="0" height="8" rx="4" fill="url(#bar-grad)" filter="url(#glow-soft)">
+          <animate attributeName="width" values="0;290;290;0" keyTimes="0;0.85;0.995;1" dur="7.0s" repeatCount="indefinite"/>
         </rect>
-        <text x="320" y="33" font-family="monospace" font-size="11" fill="#10B981" font-weight="bold">
-          <animate attributeName="textContent" values="0%; 25%; 52%; 94%; 100%; STABLE; 0%" keyTimes="0;0.2;0.4;0.8;0.9;0.95;1" dur="7s" repeatCount="indefinite" />
-          0%
-        </text>
+        <g font-family="monospace" font-size="11" fill="#10B981" font-weight="bold" transform="translate(300, 33)">
+          <text opacity="1">0%<animate attributeName="opacity" values="1;0" keyTimes="0;0.085" dur="7.0s" calcMode="discrete" repeatCount="indefinite"/></text>
+          <text opacity="0">10%<animate attributeName="opacity" values="0;1;0" keyTimes="0;0.085;0.170" dur="7.0s" calcMode="discrete" repeatCount="indefinite"/></text>
+          <text opacity="0">20%<animate attributeName="opacity" values="0;1;0" keyTimes="0;0.170;0.255" dur="7.0s" calcMode="discrete" repeatCount="indefinite"/></text>
+          <text opacity="0">30%<animate attributeName="opacity" values="0;1;0" keyTimes="0;0.255;0.340" dur="7.0s" calcMode="discrete" repeatCount="indefinite"/></text>
+          <text opacity="0">40%<animate attributeName="opacity" values="0;1;0" keyTimes="0;0.340;0.425" dur="7.0s" calcMode="discrete" repeatCount="indefinite"/></text>
+          <text opacity="0">50%<animate attributeName="opacity" values="0;1;0" keyTimes="0;0.425;0.510" dur="7.0s" calcMode="discrete" repeatCount="indefinite"/></text>
+          <text opacity="0">60%<animate attributeName="opacity" values="0;1;0" keyTimes="0;0.510;0.595" dur="7.0s" calcMode="discrete" repeatCount="indefinite"/></text>
+          <text opacity="0">70%<animate attributeName="opacity" values="0;1;0" keyTimes="0;0.595;0.680" dur="7.0s" calcMode="discrete" repeatCount="indefinite"/></text>
+          <text opacity="0">80%<animate attributeName="opacity" values="0;1;0" keyTimes="0;0.680;0.765" dur="7.0s" calcMode="discrete" repeatCount="indefinite"/></text>
+          <text opacity="0">90%<animate attributeName="opacity" values="0;1;0" keyTimes="0;0.765;0.850" dur="7.0s" calcMode="discrete" repeatCount="indefinite"/></text>
+          <text opacity="0">100%<animate attributeName="opacity" values="0;1;0" keyTimes="0;0.850;0.900" dur="7.0s" calcMode="discrete" repeatCount="indefinite"/></text>
+          <text opacity="0" fill="#34D399">SECURE ✓<animate attributeName="opacity" values="0;1" keyTimes="0;0.9" dur="7.0s" calcMode="discrete" repeatCount="indefinite"/></text>
+        </g>
       </g>
 
-      <!-- System Status Lines -->
       <g font-family="monospace" font-size="11" fill="#10B981" opacity="0.6" transform="translate(15, 410)">
-        <text x="0" y="0"> [>] SECURE PROTOCOL: AES-256-GCM</text>
-        <text x="0" y="20"> [>] TUNNEL ENCRYPT: SSL_ESTABLISHED</text>
+        <text x="0" y="0">[&gt;] SECURE PROTOCOL: AES-256-GCM</text>
+        <text x="0" y="20">[&gt;] TUNNEL: TLS_1.3_ESTABLISHED</text>
       </g>
     </g>
 
-    <!-- RIGHT SIDE: Developer Profile & Terminal (Width: ~660px) -->
+    <!-- RIGHT: profile -->
     <g transform="translate(460, 80)">
-      <!-- Shell Command line -->
-      <text x="0" y="30" font-family="monospace" font-size="15" fill="#059669">
-        yassine@mainframe:~$ <tspan fill="#E0E0E0">whoami</tspan>
-      </text>
+      <text x="0" y="30" font-family="monospace" font-size="15" fill="#059669">yassine@yiza-mainframe:~$ <tspan fill="#E0E0E0">whoami</tspan></text>
 
-      <!-- Name -->
-      <text x="0" y="70" font-family="monospace" font-size="34" font-weight="bold" fill="#10B981" mask="url(#typing-mask)" filter="url(#glow)">
-        Yassine Squalli Kadimi
-      </text>
+      <text x="0" y="70" font-family="monospace" font-size="34" font-weight="bold" fill="#10B981" textLength="448.8" lengthAdjust="spacing" mask="url(#typing-mask)" filter="url(#glow-soft)">Yassine Squalli Kadimi</text>
 
-      <!-- Animated Monospace Roles (titres ajustés : pas encore "ingénieur") -->
+      <!-- Roles: typewriter (type → hold → erase), cursor follows the text -->
       <g font-family="monospace" font-size="17" fill="#E0E0E0" transform="translate(0, 115)">
-        <text x="0" y="0" opacity="0">
-          > MP* Student
-          <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.1;0.25;0.35;1" dur="12s" repeatCount="indefinite" />
-        </text>
-        <text x="0" y="0" opacity="0">
-          > Full Stack Dev Enthusiast
-          <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.25;0.35;0.58;0.68;1" dur="12s" repeatCount="indefinite" />
-        </text>
-        <text x="0" y="0" opacity="0">
-          > Aspiring Cybersecurity
-          <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.58;0.68;0.91;1" dur="12s" repeatCount="indefinite" />
-        </text>
-
-        <!-- Blinking Cursor (position ajustée à la nouvelle longueur de chaque ligne) -->
-        <rect x="145" y="-14" width="8" height="18" fill="#10B981">
-          <animate attributeName="opacity" values="1;0;1" dur="0.9s" repeatCount="indefinite" />
-          <animate attributeName="x" values="145;278;248" keyTimes="0;0.33;0.66" dur="12s" repeatCount="indefinite" calcMode="discrete"/>
+        <clipPath id="role-clip-0"><rect x="0" y="-20" width="0" height="28">
+          <animate attributeName="width" values="0.0;0.0;10.2;20.4;30.6;40.8;51.0;61.2;71.4;81.6;91.8;102.0;112.2;122.4;132.6;122.4;112.2;102.0;91.8;81.6;71.4;61.2;51.0;40.8;30.6;20.4;10.2;0.0" keyTimes="0.0000;0.0001;0.0083;0.0167;0.0250;0.0333;0.0417;0.0500;0.0583;0.0667;0.0750;0.0833;0.0917;0.1000;0.1083;0.2699;0.2731;0.2763;0.2795;0.2827;0.2859;0.2891;0.2923;0.2955;0.2987;0.3019;0.3051;0.3083" dur="12.0s" calcMode="discrete" repeatCount="indefinite"/>
+        </rect></clipPath>
+        <text x="0" y="0" textLength="132.6" lengthAdjust="spacing" clip-path="url(#role-clip-0)">&gt; MP* Student</text>
+        <clipPath id="role-clip-1"><rect x="0" y="-20" width="0" height="28">
+          <animate attributeName="width" values="0.0;0.0;10.2;20.4;30.6;40.8;51.0;61.2;71.4;81.6;91.8;102.0;112.2;122.4;132.6;142.8;153.0;163.2;173.4;183.6;193.8;204.0;214.2;224.4;214.2;204.0;193.8;183.6;173.4;163.2;153.0;142.8;132.6;122.4;112.2;102.0;91.8;81.6;71.4;61.2;51.0;40.8;30.6;20.4;10.2;0.0" keyTimes="0.0000;0.3333;0.3383;0.3432;0.3481;0.3530;0.3580;0.3629;0.3678;0.3727;0.3777;0.3826;0.3875;0.3924;0.3973;0.4023;0.4072;0.4121;0.4170;0.4220;0.4269;0.4318;0.4367;0.4417;0.6019;0.6038;0.6057;0.6076;0.6095;0.6114;0.6133;0.6152;0.6170;0.6189;0.6208;0.6227;0.6246;0.6265;0.6284;0.6303;0.6322;0.6341;0.6360;0.6379;0.6398;0.6417" dur="12.0s" calcMode="discrete" repeatCount="indefinite"/>
+        </rect></clipPath>
+        <text x="0" y="0" textLength="224.4" lengthAdjust="spacing" clip-path="url(#role-clip-1)">&gt; Full Stack Developer</text>
+        <clipPath id="role-clip-2"><rect x="0" y="-20" width="0" height="28">
+          <animate attributeName="width" values="0.0;0.0;10.2;20.4;30.6;40.8;51.0;61.2;71.4;81.6;91.8;102.0;112.2;122.4;132.6;142.8;153.0;163.2;173.4;183.6;193.8;204.0;193.8;183.6;173.4;163.2;153.0;142.8;132.6;122.4;112.2;102.0;91.8;81.6;71.4;61.2;51.0;40.8;30.6;20.4;10.2;0.0" keyTimes="0.0000;0.6667;0.6721;0.6775;0.6829;0.6883;0.6937;0.6992;0.7046;0.7100;0.7154;0.7208;0.7262;0.7317;0.7371;0.7425;0.7479;0.7533;0.7588;0.7642;0.7696;0.7750;0.9354;0.9375;0.9396;0.9417;0.9438;0.9458;0.9479;0.9500;0.9521;0.9542;0.9563;0.9583;0.9604;0.9625;0.9646;0.9667;0.9688;0.9708;0.9729;0.9750" dur="12.0s" calcMode="discrete" repeatCount="indefinite"/>
+        </rect></clipPath>
+        <text x="0" y="0" textLength="204.0" lengthAdjust="spacing" clip-path="url(#role-clip-2)">&gt; Aspiring Pentester</text>
+        <rect x="0" y="-14" width="9" height="18" fill="#10B981">
+          <animate attributeName="x" values="2.0;2.0;12.2;22.4;32.6;42.8;53.0;63.2;73.4;83.6;93.8;104.0;114.2;124.4;134.6;124.4;114.2;104.0;93.8;83.6;73.4;63.2;53.0;42.8;32.6;22.4;12.2;2.0;2.0;12.2;22.4;32.6;42.8;53.0;63.2;73.4;83.6;93.8;104.0;114.2;124.4;134.6;144.8;155.0;165.2;175.4;185.6;195.8;206.0;216.2;226.4;216.2;206.0;195.8;185.6;175.4;165.2;155.0;144.8;134.6;124.4;114.2;104.0;93.8;83.6;73.4;63.2;53.0;42.8;32.6;22.4;12.2;2.0;2.0;12.2;22.4;32.6;42.8;53.0;63.2;73.4;83.6;93.8;104.0;114.2;124.4;134.6;144.8;155.0;165.2;175.4;185.6;195.8;206.0;195.8;185.6;175.4;165.2;155.0;144.8;134.6;124.4;114.2;104.0;93.8;83.6;73.4;63.2;53.0;42.8;32.6;22.4;12.2;2.0" keyTimes="0.0000;0.0001;0.0083;0.0167;0.0250;0.0333;0.0417;0.0500;0.0583;0.0667;0.0750;0.0833;0.0917;0.1000;0.1083;0.2699;0.2731;0.2763;0.2795;0.2827;0.2859;0.2891;0.2923;0.2955;0.2987;0.3019;0.3051;0.3083;0.3333;0.3383;0.3432;0.3481;0.3530;0.3580;0.3629;0.3678;0.3727;0.3777;0.3826;0.3875;0.3924;0.3973;0.4023;0.4072;0.4121;0.4170;0.4220;0.4269;0.4318;0.4367;0.4417;0.6019;0.6038;0.6057;0.6076;0.6095;0.6114;0.6133;0.6152;0.6170;0.6189;0.6208;0.6227;0.6246;0.6265;0.6284;0.6303;0.6322;0.6341;0.6360;0.6379;0.6398;0.6417;0.6667;0.6721;0.6775;0.6829;0.6883;0.6937;0.6992;0.7046;0.7100;0.7154;0.7208;0.7262;0.7317;0.7371;0.7425;0.7479;0.7533;0.7588;0.7642;0.7696;0.7750;0.9354;0.9375;0.9396;0.9417;0.9438;0.9458;0.9479;0.9500;0.9521;0.9542;0.9563;0.9583;0.9604;0.9625;0.9646;0.9667;0.9688;0.9708;0.9729;0.9750" dur="12.0s" calcMode="discrete" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="0.9s" calcMode="discrete" repeatCount="indefinite"/>
         </rect>
       </g>
 
-      <!-- Details Section -->
       <g transform="translate(0, 170)" font-family="monospace" font-size="14" fill="#A0A0A0">
-        <text x="0" y="0"><tspan font-weight="bold" fill="#10B981">OS.Location     = </tspan>"Morocco 🇲🇦"</text>
-        <text x="0" y="25"><tspan font-weight="bold" fill="#10B981">Sys.Education   = </tspan>"CPGE — MPSI"</text>
-        <text x="0" y="50"><tspan font-weight="bold" fill="#10B981">Env.Focus       = </tspan>"Securing Networks &amp; Backends"</text>
-        <text x="0" y="75"><tspan font-weight="bold" fill="#10B981">Net.Project     = </tspan>"Founder of Yiza (yizashop.com)"</text>
-
-        <!-- Reveal animation for text -->
-        <rect x="-10" y="-15" width="480" height="110" fill="#070A08">
-          <animate attributeName="height" from="110" to="0" begin="1s" dur="1.5s" fill="freeze" />
-        </rect>
+        <g opacity="0">
+          <animate attributeName="opacity" from="0" to="1" begin="1.60s" dur="0.4s" fill="freeze"/>
+          <animateTransform attributeName="transform" type="translate" from="-8 0" to="0 0" begin="1.60s" dur="0.4s" fill="freeze"/>
+          <text x="0" y="0"><tspan font-weight="bold" fill="#10B981">OS.Location&#160;&#160;&#160;&#160;&#160;= </tspan>"Morocco"</text>
+          <g transform="translate(234.8,-11)"><rect width="20" height="14" rx="2" fill="#C1272D"/><polygon points="0.00,-3.60 2.12,2.91 -3.42,-1.11 3.42,-1.11 -2.12,2.91" transform="translate(10,7)" fill="none" stroke="#006233" stroke-width="1.1"/></g>
+        </g>
+        <g opacity="0">
+          <animate attributeName="opacity" from="0" to="1" begin="1.95s" dur="0.4s" fill="freeze"/>
+          <animateTransform attributeName="transform" type="translate" from="-8 25" to="0 25" begin="1.95s" dur="0.4s" fill="freeze"/>
+          <text x="0" y="0"><tspan font-weight="bold" fill="#10B981">Sys.Education&#160;&#160;&#160;= </tspan>"CPGE — MP*"</text>
+          
+        </g>
+        <g opacity="0">
+          <animate attributeName="opacity" from="0" to="1" begin="2.30s" dur="0.4s" fill="freeze"/>
+          <animateTransform attributeName="transform" type="translate" from="-8 50" to="0 50" begin="2.30s" dur="0.4s" fill="freeze"/>
+          <text x="0" y="0"><tspan font-weight="bold" fill="#10B981">Env.Setup&#160;&#160;&#160;&#160;&#160;&#160;&#160;= </tspan>"Arch Linux · Hyprland"</text>
+          
+        </g>
+        <g opacity="0">
+          <animate attributeName="opacity" from="0" to="1" begin="2.65s" dur="0.4s" fill="freeze"/>
+          <animateTransform attributeName="transform" type="translate" from="-8 75" to="0 75" begin="2.65s" dur="0.4s" fill="freeze"/>
+          <text x="0" y="0"><tspan font-weight="bold" fill="#10B981">Env.Focus&#160;&#160;&#160;&#160;&#160;&#160;&#160;= </tspan>"Pentesting &amp; Secure Backends"</text>
+          
+        </g>
+        <g opacity="0">
+          <animate attributeName="opacity" from="0" to="1" begin="3.00s" dur="0.4s" fill="freeze"/>
+          <animateTransform attributeName="transform" type="translate" from="-8 100" to="0 100" begin="3.00s" dur="0.4s" fill="freeze"/>
+          <text x="0" y="0"><tspan font-weight="bold" fill="#10B981">Net.Projects&#160;&#160;&#160;&#160;= </tspan>"yizashop.com · DuoPact"</text>
+          
+        </g>
       </g>
 
-      <!-- Skills Section -->
-      <g transform="translate(0, 305)">
-        <text x="0" y="-15" font-family="monospace" font-size="13" fill="#059669" font-weight="bold">./execute_skills.sh</text>
-
-        <!-- Row 1 -->
-        <g transform="translate(0, 0)">
-          <rect width="80" height="28" rx="4" fill="rgba(16, 185, 129, 0.1)" stroke="#10B981" stroke-width="1"/>
-          <text x="40" y="18" font-family="monospace" font-size="12" fill="#10B981" text-anchor="middle">Python</text>
-
-          <rect x="95" width="70" height="28" rx="4" fill="rgba(16, 185, 129, 0.1)" stroke="#10B981" stroke-width="1"/>
-          <text x="130" y="18" font-family="monospace" font-size="12" fill="#10B981" text-anchor="middle">Flask</text>
-
-          <rect x="180" width="60" height="28" rx="4" fill="rgba(16, 185, 129, 0.1)" stroke="#10B981" stroke-width="1"/>
-          <text x="210" y="18" font-family="monospace" font-size="12" fill="#10B981" text-anchor="middle">SQL</text>
-
-          <rect x="255" width="60" height="28" rx="4" fill="rgba(16, 185, 129, 0.1)" stroke="#10B981" stroke-width="1"/>
-          <text x="285" y="18" font-family="monospace" font-size="12" fill="#10B981" text-anchor="middle">Git</text>
+      <g transform="translate(0, 318)">
+        <text x="0" y="-13" font-family="monospace" font-size="13" fill="#059669" font-weight="bold">./execute_skills.sh</text>
+        <g>
+          <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="3.20s" dur="0.35s" fill="freeze"/>
+            <rect x="0" width="69" height="28" rx="4" fill="rgba(16, 185, 129, 0.1)" stroke="#10B981" stroke-width="1"/>
+            <text x="34.5" y="18" font-family="monospace" font-size="12" fill="#10B981" text-anchor="middle">Python</text>
+          </g>
+          <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="3.32s" dur="0.35s" fill="freeze"/>
+            <rect x="79" width="62" height="28" rx="4" fill="rgba(16, 185, 129, 0.1)" stroke="#10B981" stroke-width="1"/>
+            <text x="110.0" y="18" font-family="monospace" font-size="12" fill="#10B981" text-anchor="middle">Flask</text>
+          </g>
+          <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="3.44s" dur="0.35s" fill="freeze"/>
+            <rect x="151" width="99" height="28" rx="4" fill="rgba(16, 185, 129, 0.1)" stroke="#10B981" stroke-width="1"/>
+            <text x="200.5" y="18" font-family="monospace" font-size="12" fill="#10B981" text-anchor="middle">PostgreSQL</text>
+          </g>
+          <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="3.56s" dur="0.35s" fill="freeze"/>
+            <rect x="260" width="77" height="28" rx="4" fill="rgba(16, 185, 129, 0.1)" stroke="#10B981" stroke-width="1"/>
+            <text x="298.5" y="18" font-family="monospace" font-size="12" fill="#10B981" text-anchor="middle">Flutter</text>
+          </g>
+          <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="3.68s" dur="0.35s" fill="freeze"/>
+            <rect x="347" width="47" height="28" rx="4" fill="rgba(16, 185, 129, 0.1)" stroke="#10B981" stroke-width="1"/>
+            <text x="370.5" y="18" font-family="monospace" font-size="12" fill="#10B981" text-anchor="middle">Git</text>
+          </g>
         </g>
-
-        <!-- Row 2 -->
         <g transform="translate(0, 38)">
-          <rect width="65" height="28" rx="4" fill="rgba(16, 185, 129, 0.05)" stroke="#059669" stroke-width="1"/>
-          <text x="32" y="18" font-family="monospace" font-size="12" fill="#E0E0E0" text-anchor="middle">Linux</text>
-
-          <rect x="75" width="65" height="28" rx="4" fill="rgba(16, 185, 129, 0.05)" stroke="#059669" stroke-width="1"/>
-          <text x="107" y="18" font-family="monospace" font-size="12" fill="#E0E0E0" text-anchor="middle">Nmap</text>
-
-          <rect x="150" width="95" height="28" rx="4" fill="rgba(16, 185, 129, 0.05)" stroke="#059669" stroke-width="1"/>
-          <text x="197" y="18" font-family="monospace" font-size="12" fill="#E0E0E0" text-anchor="middle">Metasploit</text>
-
-          <rect x="255" width="85" height="28" rx="4" fill="rgba(16, 185, 129, 0.05)" stroke="#059669" stroke-width="1"/>
-          <text x="297" y="18" font-family="monospace" font-size="12" fill="#E0E0E0" text-anchor="middle">Networks</text>
+          <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="3.70s" dur="0.35s" fill="freeze"/>
+            <rect x="0" width="99" height="28" rx="4" fill="rgba(16, 185, 129, 0.04)" stroke="#059669" stroke-width="1"/>
+            <text x="49.5" y="18" font-family="monospace" font-size="12" fill="#E0E0E0" text-anchor="middle">Arch Linux</text>
+          </g>
+          <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="3.82s" dur="0.35s" fill="freeze"/>
+            <rect x="109" width="55" height="28" rx="4" fill="rgba(16, 185, 129, 0.04)" stroke="#059669" stroke-width="1"/>
+            <text x="136.5" y="18" font-family="monospace" font-size="12" fill="#E0E0E0" text-anchor="middle">Nmap</text>
+          </g>
+          <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="3.94s" dur="0.35s" fill="freeze"/>
+            <rect x="174" width="99" height="28" rx="4" fill="rgba(16, 185, 129, 0.04)" stroke="#059669" stroke-width="1"/>
+            <text x="223.5" y="18" font-family="monospace" font-size="12" fill="#E0E0E0" text-anchor="middle">Metasploit</text>
+          </g>
+          <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="4.06s" dur="0.35s" fill="freeze"/>
+            <rect x="283" width="62" height="28" rx="4" fill="rgba(16, 185, 129, 0.04)" stroke="#059669" stroke-width="1"/>
+            <text x="314.0" y="18" font-family="monospace" font-size="12" fill="#E0E0E0" text-anchor="middle">Hydra</text>
+          </g>
+          <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="4.18s" dur="0.35s" fill="freeze"/>
+            <rect x="355" width="84" height="28" rx="4" fill="rgba(16, 185, 129, 0.04)" stroke="#059669" stroke-width="1"/>
+            <text x="397.0" y="18" font-family="monospace" font-size="12" fill="#E0E0E0" text-anchor="middle">Networks</text>
+          </g>
         </g>
       </g>
     </g>
 
-    <!-- FOOTER DIVIDER -->
-    <line x1="0" y1="500" x2="1120" y2="500" stroke="#10B981" stroke-opacity="0.2" stroke-width="1" />
+    <line x1="0" y1="500" x2="1120" y2="500" stroke="#10B981" stroke-opacity="0.2"/>
 
-    <!-- FOOTER CONTENT -->
     <g transform="translate(40, 525)">
-      <!-- Left Footer Info -->
-      <g transform="translate(0, 0)">
-        <circle cx="0" cy="0" r="4" fill="#10B981" filter="url(#glow)">
-          <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
-        </circle>
-        <text x="12" y="4" font-family="monospace" font-size="12" fill="#10B981" font-weight="bold">NODE_STATUS: ACTIVE</text>
-      </g>
+      <circle cx="0" cy="0" r="4" fill="#10B981" filter="url(#glow-soft)">
+        <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      <text x="12" y="4" font-family="monospace" font-size="12" fill="#10B981" font-weight="bold">NODE_STATUS: ACTIVE</text>
+      <text x="190" y="4" font-family="monospace" font-size="12" fill="#10B981" opacity="0.5">│ THREATS_BLOCKED: <tspan fill="#34D399">1337</tspan></text>
 
-      <!-- Right Footer Social Links -->
       <g transform="translate(730, -10)">
-        <g transform="translate(0, 0)" fill="#10B981">
-          <text x="0" y="14" font-family="monospace" font-size="13" font-weight="bold">[ GitHub ]</text>
-        </g>
-        <g transform="translate(110, 0)" fill="#10B981">
-          <text x="0" y="14" font-family="monospace" font-size="13" font-weight="bold">[ LinkedIn ]</text>
-        </g>
-        <g transform="translate(225, 0)" fill="#059669" opacity="0.8">
-          <text x="0" y="14" font-family="monospace" font-size="12">PORT::443/TCP</text>
-        </g>
+        <text x="0" y="14" font-family="monospace" font-size="13" font-weight="bold" fill="#10B981">[ GitHub ]</text>
+        <text x="110" y="14" font-family="monospace" font-size="13" font-weight="bold" fill="#10B981">[ LinkedIn ]</text>
+        <text x="225" y="14" font-family="monospace" font-size="12" fill="#059669" opacity="0.8">PORT::443/TCP</text>
       </g>
     </g>
   </g>
